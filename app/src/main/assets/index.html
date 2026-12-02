@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنا مسلم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f2;color:#173c32;font-family:Arial}
+header{background:linear-gradient(135deg,#063d35,#08745c);color:white;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
+header h1{font-size:32px;margin:8px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #0001}
+h2{color:#08745c;font-size:20px;margin-top:0}
+button{background:#08745c;color:white;border:0;padding:12px 18px;border-radius:12px;font-size:16px}
+.counter{text-align:center;font-size:35px;font-weight:bold;margin:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;margin:10px 0}
+footer{text-align:center;color:#777;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div>☪</div>
+<h1>أنا مسلم</h1>
+<p>رفيقك اليومي للعبادة والذكر</p>
+</header>
+<main>
+<div class="card">
+<h2>السلام عليكم ورحمة الله وبركاته</h2>
+<p id="date"></p>
+<p>ابدأ يومك بذكر الله والمحافظة على الصلاة.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>📿 المسبحة</h2>
+<div class="counter" id="count">0</div>
+<button onclick="add()">تسبيح</button>
+<button onclick="clearCount()">تصفير</button>
+</div>
+
+<div class="card">
+<h2>🤲 ذكر اليوم</h2>
+<p id="dhikr">سبحان الله وبحمده</p>
+<button onclick="nextDhikr()">ذكر آخر</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🕌 متابعة الصلاة</h2>
+<div id="prayers"></div>
+</div>
+
+<div class="card">
+<h2>📖 القرآن الكريم</h2>
+<p>اقرأ القرآن الكريم يوميًا، واجعل لك وردًا ثابتًا.</p>
+</div>
+
+<div class="card">
+<h2>✨ أسماء الله الحسنى</h2>
+<p>الرحمن - الرحيم - الملك - القدوس - السلام - المؤمن - العزيز - الحكيم.</p>
+</div>
+
+<div class="card">
+<h2>🌙 تذكير إيماني</h2>
+<p>قال رسول الله ﷺ: «إنما الأعمال بالنيات» (متفق عليه).</p>
+</div>
+
+<div class="card">
+<h2>عن التطبيق</h2>
+<p>اسم التطبيق: أنا مسلم</p>
+<p>المطور: الذكاء الاصطناعي (CHAT GPT)</p>
+<p>الإصدار: 1.0</p>
+</div>
+</main>
+<footer>اللهم أعنّا على ذكرك وشكرك وحسن عبادتك</footer>
+
+<script>
+let count=Number(localStorage.getItem('count')||0);
+const show=()=>document.getElementById('count').textContent=count;
+show();
+function add(){count++;localStorage.setItem('count',count);show()}
+function clearCount(){count=0;localStorage.setItem('count',0);show()}
+
+document.getElementById('date').textContent=
+new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+const adhkar=[
+'سبحان الله وبحمده',
+'أستغفر الله العظيم وأتوب إليه',
+'لا إله إلا الله',
+'الحمد لله',
+'الله أكبر',
+'لا حول ولا قوة إلا بالله',
+'اللهم صل وسلم على نبينا محمد'
+];
+let i=0;
+function nextDhikr(){
+i=(i+1)%adhkar.length;
+document.getElementById('dhikr').textContent=adhkar[i];
+}
+
+const names=['الفجر','الظهر','العصر','المغرب','العشاء'];
+let saved=JSON.parse(localStorage.getItem('prayers')||'{}');
+document.getElementById('prayers').innerHTML=names.map(n=>
+`<label><input type="checkbox" ${saved[n]?'checked':''}
+onchange="savePrayer('${n}',this.checked)"> ${n}</label>`
+).join('');
+function savePrayer(n,v){
+saved[n]=v;
+localStorage.setItem('prayers',JSON.stringify(saved));
+}
+</script>
+</body>
+</html>
