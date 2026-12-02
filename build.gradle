@@ -1,11 +1,15 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+}
+
 android {
     namespace 'com.chatgpt.anamuslim'
-    compileSdk 35
+    compileSdk 34
+
     defaultConfig {
         applicationId 'com.chatgpt.anamuslim'
         minSdk 23
-        targetSdk 35
+        targetSdk 34
         versionCode 1
         versionName '1.0'
     }
